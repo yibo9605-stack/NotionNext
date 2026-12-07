@@ -2,12 +2,18 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'My Blog',
-  description: '基于本地 Markdown 的个人博客',
+  title: '12',
+  description: '记录技术、随笔与作画感互动体验的个人博客',
   cleanUrls: true,
   lastUpdated: true,
 
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['meta', { name: 'theme-color', content: '#8f8df7' }]
+  ],
+
   themeConfig: {
+    siteTitle: '12',
     nav: [
       { text: '首页', link: '/' },
       { text: '文章', link: '/posts/' },
@@ -20,8 +26,8 @@ export default defineConfig({
       options: {
         translations: {
           button: {
-            buttonText: '搜索文章',
-            buttonAriaLabel: '搜索文章'
+            buttonText: '搜索',
+            buttonAriaLabel: '搜索站内内容'
           },
           modal: {
             noResultsText: '未找到相关内容',
@@ -47,13 +53,13 @@ export default defineConfig({
     },
 
     lastUpdated: {
-      text: '最后更新于'
+      text: '更新于'
     },
 
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '菜单',
     darkModeSwitchLabel: '外观',
     lightModeSwitchTitle: '切换到浅色模式',
-    darkModeSwitchTitle: '切换到深色模式'
+    darkModeSwitchTitle: '切换到暗黑模式'
   }
 })

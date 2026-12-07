@@ -1,1 +1,399 @@
-/* 主题样式扩展入口：后续确定博客视觉风格后在此统一配置 */
+/* =========================================================
+   12 × Sakuga VFX Theme Tokens (Light + Deep Indigo Dark)
+   ========================================================= */
+
+:root {
+  /* Sakuga 原画白纸浅色色板 */
+  --sk-page: #ffffff;
+  --sk-card: #ffffff;
+  --sk-soft-bg: #f4f3fc;
+  --sk-ink: #1d1a4a;
+  --sk-dim: #8580b0;
+  --sk-line: #dcdaf0;
+  --sk-pri: #8f8df7;
+  --sk-soft: #b8b3ff;
+  --sk-acc: #ff5fa8;
+  --sk-acc-soft: #ffd1e6;
+  --sk-shadow-offset: 5px 6px 0 var(--sk-soft);
+  --sk-shadow-offset-sm: 3px 4px 0 var(--sk-soft);
+  --sk-border-thick: 2.8px solid var(--sk-ink);
+  --sk-border-thin: 1.5px solid var(--sk-line);
+  --sk-radius-card: 18px;
+  --sk-radius-btn: 14px;
+  --sk-radius-pill: 999px;
+  --sk-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 映射 VitePress 核心 CSS 变量 */
+  --vp-font-family-base: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sk-font-display: 'Avenir Next', 'Nunito', 'Inter', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+
+  --vp-c-bg: var(--sk-page);
+  --vp-c-bg-alt: var(--sk-soft-bg);
+  --vp-c-bg-elv: var(--sk-card);
+  --vp-c-bg-soft: var(--sk-soft-bg);
+
+  --vp-c-text-1: var(--sk-ink);
+  --vp-c-text-2: #4b467a;
+  --vp-c-text-3: var(--sk-dim);
+
+  --vp-c-border: var(--sk-line);
+  --vp-c-divider: var(--sk-line);
+  --vp-c-gutter: var(--sk-line);
+
+  --vp-c-brand-1: var(--sk-pri);
+  --vp-c-brand-2: #7673f2;
+  --vp-c-brand-3: var(--sk-acc);
+  --vp-c-brand-soft: rgba(143, 141, 247, 0.14);
+
+  --vp-nav-height: 64px;
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.88);
+  --vp-code-block-bg: #f7f6fd;
+  --vp-code-copy-code-border-color: var(--sk-line);
+  --vp-code-copy-code-bg: var(--sk-card);
+}
+
+html.dark {
+  /* 定制「深靛午夜」暗黑模式色板 */
+  --sk-page: #131129;
+  --sk-card: #1c1938;
+  --sk-soft-bg: #252148;
+  --sk-ink: #f0eeff;
+  --sk-dim: #9d97cc;
+  --sk-line: #342f5e;
+  --sk-pri: #a29eff;
+  --sk-soft: #5952c7;
+  --sk-acc: #ff6bb0;
+  --sk-acc-soft: rgba(255, 107, 176, 0.22);
+
+  --vp-c-bg: var(--sk-page);
+  --vp-c-bg-alt: #181533;
+  --vp-c-bg-elv: var(--sk-card);
+  --vp-c-bg-soft: var(--sk-soft-bg);
+
+  --vp-c-text-1: var(--sk-ink);
+  --vp-c-text-2: #c9c4ec;
+  --vp-c-text-3: var(--sk-dim);
+
+  --vp-c-border: var(--sk-line);
+  --vp-c-divider: var(--sk-line);
+  --vp-c-gutter: var(--sk-line);
+
+  --vp-c-brand-1: var(--sk-pri);
+  --vp-c-brand-2: #b9b6ff;
+  --vp-c-brand-3: var(--sk-acc);
+  --vp-c-brand-soft: rgba(162, 158, 255, 0.16);
+
+  --vp-nav-bg-color: rgba(19, 17, 41, 0.88);
+  --vp-code-block-bg: #171430;
+  --vp-code-copy-code-border-color: var(--sk-line);
+  --vp-code-copy-code-bg: var(--sk-soft-bg);
+}
+
+/* 全局基础平滑过渡与焦点樱粉高亮 */
+html,
+body {
+  background-color: var(--sk-page);
+  color: var(--sk-ink);
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+*:focus-visible {
+  outline: 2.5px solid var(--sk-acc);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--sk-acc-soft);
+  color: var(--sk-ink);
+}
+
+/* =========================================================
+   顶部极简轻量导航栏定制（隐藏默认主题开关，改用定制控件）
+   ========================================================= */
+.VPNavBar {
+  border-bottom: var(--sk-border-thin) !important;
+  background-color: var(--vp-nav-bg-color) !important;
+  backdrop-filter: blur(12px);
+}
+
+.VPNavBar .divider,
+.VPNavBar .divider-line {
+  display: none !important;
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--sk-font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+  color: var(--sk-ink);
+  transition: transform 0.25s var(--sk-spring), color 0.2s ease;
+}
+
+.VPNavBarTitle .title:hover {
+  transform: scale(1.08) rotate(-3deg);
+  color: var(--sk-pri);
+}
+
+/* 胶囊式顶部导航菜单项 */
+.VPNavBarMenu .VPNavBarMenuLink {
+  height: 34px;
+  line-height: 32px;
+  margin: 0 3px;
+  padding: 0 14px;
+  border-radius: var(--sk-radius-pill);
+  border: 1.5px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sk-dim);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.22s var(--sk-spring);
+}
+
+.VPNavBarMenu .VPNavBarMenuLink:hover {
+  border-color: var(--sk-ink);
+  color: var(--sk-ink);
+  background: var(--sk-card);
+  transform: translateY(-1px);
+}
+
+.VPNavBarMenu .VPNavBarMenuLink.active {
+  border-color: var(--sk-ink);
+  background: var(--sk-soft-bg);
+  color: var(--sk-ink);
+  box-shadow: 2px 3px 0 var(--sk-soft);
+}
+
+/* 隐藏 VitePress 默认暗黑切换器，替换为定制 Sakuga 弹簧控件 */
+.VPNavBarAppearance,
+.VPNavScreenAppearance {
+  display: none !important;
+}
+
+/* 搜索按钮改为 Sakuga 细边胶囊 */
+.DocSearch-Button,
+.VPNavBarSearchButton {
+  border-radius: var(--sk-radius-pill) !important;
+  border: var(--sk-border-thin) !important;
+  background: var(--sk-card) !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  transition: border-color 0.2s ease, transform 0.2s var(--sk-spring) !important;
+}
+
+.DocSearch-Button:hover,
+.VPNavBarSearchButton:hover {
+  border-color: var(--sk-ink) !important;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   Sakuga 通用原子类（按钮、胶囊、标题）
+   ========================================================= */
+.sk-display {
+  font-family: var(--sk-font-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--sk-ink);
+}
+
+.sk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.45rem;
+  border: var(--sk-border-thick);
+  border-radius: var(--sk-radius-btn);
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font-family: var(--sk-font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  box-shadow: var(--sk-shadow-offset);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.22s var(--sk-spring),
+    box-shadow 0.22s var(--sk-spring),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sk-btn:hover {
+  transform: translate(-1.5px, -2px) scale(1.02);
+  box-shadow: 7px 8px 0 var(--sk-soft);
+}
+
+.sk-btn:active {
+  transform: translate(3px, 4px) scale(0.95, 0.92);
+  box-shadow: 1px 1px 0 var(--sk-soft);
+}
+
+.sk-btn--accent {
+  box-shadow: 5px 6px 0 var(--sk-acc);
+}
+
+.sk-btn--accent:hover {
+  box-shadow: 7px 8px 0 var(--sk-acc);
+}
+
+.sk-btn--accent:active {
+  box-shadow: 1px 1px 0 var(--sk-acc);
+}
+
+.sk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.9rem;
+  border: var(--sk-border-thin);
+  border-radius: var(--sk-radius-pill);
+  background: var(--sk-card);
+  color: var(--sk-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.22s var(--sk-spring),
+    box-shadow 0.22s var(--sk-spring);
+}
+
+.sk-pill:hover {
+  border-color: var(--sk-ink);
+  transform: translateY(-1.5px);
+}
+
+.sk-pill:active {
+  transform: scale(0.95);
+}
+
+.sk-pill.active {
+  border-color: var(--sk-ink);
+  background: var(--sk-ink);
+  color: var(--sk-page);
+  box-shadow: 2px 3px 0 var(--sk-soft);
+}
+
+/* =========================================================
+   正文排版、文章/随笔页面样式与差异化布局
+   ========================================================= */
+.vp-doc h1 {
+  font-family: var(--sk-font-display);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--sk-ink);
+}
+
+.vp-doc h2 {
+  font-family: var(--sk-font-display);
+  font-weight: 800;
+  border-top: var(--sk-border-thin);
+  color: var(--sk-ink);
+}
+
+.vp-doc a {
+  color: var(--sk-pri);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  color: var(--sk-acc);
+}
+
+.vp-doc :not(pre) > code {
+  background-color: var(--sk-soft-bg);
+  color: var(--sk-ink);
+  border: 1px solid var(--sk-line);
+  border-radius: 6px;
+  padding: 0.15em 0.42em;
+  font-size: 0.88em;
+}
+
+.vp-doc div[class*='language-'] {
+  border: var(--sk-border-thin);
+  border-radius: 14px !important;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  border-radius: 10px;
+  border: var(--sk-border-thin);
+  transition: transform 0.2s var(--sk-spring), border-color 0.2s ease;
+}
+
+.vp-doc div[class*='language-'] > button.copy:hover {
+  border-color: var(--sk-ink);
+  transform: scale(1.06);
+}
+
+.vp-doc div[class*='language-'] > button.copy:active {
+  transform: scale(0.92);
+}
+
+.vp-doc blockquote {
+  border-left: 4px solid var(--sk-pri);
+  background: var(--sk-soft-bg);
+  border-radius: 0 12px 12px 0;
+  padding: 0.75rem 1.1rem;
+  color: var(--vp-c-text-2);
+}
+
+/* 随笔详情页专属：隐藏右侧大纲，居中窄栏专注手记阅读 */
+.is-essay-page .VPDoc .aside {
+  display: none !important;
+}
+
+.is-essay-page .VPDoc .content-container {
+  max-width: 720px !important;
+  margin: 0 auto !important;
+}
+
+.is-essay-page .vp-doc p {
+  font-size: 1.03rem;
+  line-height: 1.9;
+}
+
+/* 归档页与文章页底部上下篇卡片升级 */
+.VPDocFooter .pager-link {
+  border: var(--sk-border-thin) !important;
+  border-radius: 14px !important;
+  background: var(--sk-card);
+  transition: border-color 0.2s ease, transform 0.22s var(--sk-spring), box-shadow 0.22s var(--sk-spring) !important;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--sk-ink) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--sk-shadow-offset-sm);
+}
+
+/* 首页铺满定制宽度，去掉 VitePress 默认 home padding 束缚 */
+.is-custom-home .VPContent {
+  padding-bottom: 4rem;
+}
+
+/* 无障碍降级 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
