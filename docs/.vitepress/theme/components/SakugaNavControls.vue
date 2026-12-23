@@ -147,8 +147,7 @@ function handleVfxToggle() {
   transform: scale(0.94, 0.9);
 }
 
-.sk-dark-toggle.is-dark,
-:global(html.dark) .sk-dark-toggle {
+.sk-dark-toggle.is-dark {
   background: #2b2559;
   box-shadow: 2.5px 3px 0 var(--sk-acc);
 }
@@ -190,8 +189,7 @@ function handleVfxToggle() {
   z-index: 2;
 }
 
-.sk-dark-toggle.is-dark .sk-dark-thumb,
-:global(html.dark) .sk-dark-toggle .sk-dark-thumb {
+.sk-dark-toggle.is-dark .sk-dark-thumb {
   transform: translateX(26px);
   background: var(--sk-pri);
   box-shadow: inset -2px -2px 0 var(--sk-acc);
@@ -210,5 +208,18 @@ function handleVfxToggle() {
   100% {
     transform: scale(1, 1);
   }
+}
+</style>
+
+<style>
+html.dark .sk-dark-toggle {
+  background: #2b2559;
+  box-shadow: 2.5px 3px 0 var(--sk-acc);
+}
+
+html.dark .sk-dark-toggle .sk-dark-thumb {
+  transform: translateX(26px);
+  background: var(--sk-pri);
+  box-shadow: inset -2px -2px 0 var(--sk-acc);
 }
 </style>
